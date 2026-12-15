@@ -1,0 +1,32 @@
+{
+    "Virtual Machine": {
+        "Name": "GM-FS01",
+        "Description": "Ubuntu Server File Share Virtual Machine",
+        "OS": "Ubuntu Server",
+        "Generation": 2,
+        "Security": "Secure Boot Enabled (MicrosoftUEFICertificateAuthority)",
+        "vCPU": 2,
+        "Memory": "2GB",
+        "Dynamic Memory": "Disabled",
+        "Disk": "20GB",
+        "Data-Disk": "30GB",
+        "Network Interfaces": [
+            {
+                "Name": "LAN",
+                "vSwitch": "GM_LAN_CORP",
+                "IP Address": "Static",
+                "Static IP": "10.77.70.10",
+                "MacSpoofing": "Enabled",
+                "VLAN": 70
+            }
+        ],
+        "Domain": {
+            "Join Domain": "Planned (machinato.corp)",
+            "Domain Name": "machinato.corp"
+        },
+        "Server Roles": [
+            "OpenSSH Server",
+            "Samba File Server (AD-Integrated - Planned)"
+        ]
+    }
+}

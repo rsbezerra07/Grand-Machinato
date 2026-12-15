@@ -1,10 +1,43 @@
-.env
-node_modules
-dist
+# Environment & Secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local agent / IDE artifacts
+.github/modernize/
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+
+# Node / Website (Vite + React)
+node_modules/
+dist/
+build/
+.vite/
 *.log
-.vercel
-.vscode
+npm-debug.log*
+03-hybrid-cloud/apps/website/image-contact-sheet.jpg
+03-hybrid-cloud/apps/website/image_description.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Terraform / IaC
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+.terraform.lock.hcl.bak

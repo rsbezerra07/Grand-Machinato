@@ -1,0 +1,11 @@
+import { useRef } from 'react'
+import { Check } from 'lucide-react'
+import { RouteMeta } from '../components/layout/RouteMeta'
+import { PageHero } from '../components/sections/PageHero'
+import { ContactCTA } from '../components/sections/ContactCTA'
+import { SectionHeading } from '../components/ui/SectionHeading'
+import { industries } from '../data/content'
+import { useReveal } from '../hooks/useReveal'
+
+export default function IndustriesPage(){const ref=useRef<HTMLElement>(null);useReveal(ref);return <article ref={ref}><RouteMeta title="Industries" path="/industries" description="Technology capabilities shaped around the operating realities of finance, healthcare, manufacturing, retail, energy, professional services, and the public sector."/><PageHero eyebrow="Industries" title="Technology changes. Context still matters." text="Every industry brings distinct operating constraints, information boundaries, resilience needs, and human workflows. We adapt the engineering path—not the facts." image="/images/industries.webp" imageAlt="A cross-industry landscape connected by warm illuminated technology pathways"/>
+<section className="section-pad"><div className="site-container"><SectionHeading eyebrow="Industry perspectives" title="Common capabilities, applied with care." text="The following are representative challenges and capabilities, not customer claims, compliance guarantees, or documented outcomes."/><div className="mt-14 space-y-5">{industries.map(({name,icon:Icon,challenge,capabilities},i)=><article key={name} className="grid gap-7 border border-white/10 bg-graphite p-7 lg:grid-cols-[.6fr_1fr_1fr]" data-reveal><div><Icon className="h-7 w-7 text-copper"/><span className="mt-8 block font-mono text-xs text-muted">0{i+1}</span><h2 className="mt-2 font-display text-2xl text-warm">{name}</h2></div><div><h3 className="detail-title">Typical challenge</h3><p className="mt-3 text-sm leading-6 text-muted">{challenge}</p></div><div><h3 className="detail-title">Applicable capabilities</h3><p className="mt-3 flex gap-3 text-sm leading-6 text-white/70"><Check className="mt-1 h-4 w-4 shrink-0 text-amber"/>{capabilities}</p></div></article>)}</div></div></section><ContactCTA title="Bring the industry context into the architecture."/></article>}

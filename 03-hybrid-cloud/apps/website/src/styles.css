@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --black: #08090b;
+  --graphite: #111318;
+  --carbon: #1a1d22;
+  --copper: #c66a32;
+  --amber: #f29a3f;
+  --gold: #f5bc68;
+  --violet: #8b4dff;
+  --warm: #f3efe8;
+  --muted: #a8a5a0;
+}
+html { scroll-behavior: smooth; background: var(--black); }
+body { margin: 0; min-width: 320px; overflow-x: hidden; background: var(--black); color: var(--warm); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(198,106,50,.45); color: white; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+main:focus { outline: none; }
+img { color: var(--muted); }
+
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 xl:px-16; }
+  .section-pad { @apply py-20 sm:py-24 lg:py-32; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[.22em] text-copper; }
+  .text-gradient { @apply bg-gradient-to-r from-gold via-amber to-soft-violet bg-clip-text text-transparent; }
+  .detail-title { @apply text-xs font-semibold uppercase tracking-[.18em] text-copper; }
+  .field { @apply min-h-12 w-full rounded-none border border-white/15 bg-machinato-black px-4 py-3 text-base text-warm outline-none transition placeholder:text-muted/50 focus:border-amber focus:ring-1 focus:ring-amber; }
+  .error-text { @apply mt-2 text-sm text-[#ffad94]; }
+  .footer-title { @apply mb-5 text-xs font-semibold uppercase tracking-[.18em] text-warm; }
+  .footer-link { @apply mb-3 block text-sm text-muted transition hover:text-gold focus-visible:text-gold; }
+  .mobile-nav-link { @apply border-b border-white/10 py-4 font-display text-2xl text-warm; }
+  .skip-link { @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-amber px-4 py-3 font-semibold text-machinato-black transition focus:translate-y-0; }
+}
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 374px) {
+  .site-container { padding-left: 1rem; padding-right: 1rem; }
+}
